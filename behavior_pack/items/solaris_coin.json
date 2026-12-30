@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "solaris:coin",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "solaris_coin",
+      "minecraft:display_name": {
+        "value": "Solaris"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}
