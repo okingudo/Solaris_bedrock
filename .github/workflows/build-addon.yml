@@ -1,0 +1,37 @@
+name: Build Solaris Addon
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Montar os pacotes do Minecraft
+        run: |
+          mkdir -p build
+          (cd behavior_pack && zip -qr ../build/Solaris_BP.mcpack .)
+          (cd resource_pack && zip -qr ../build/Solaris_RP.mcpack .)
+          cd build
+          zip -q Solaris.mcaddon Solaris_BP.mcpack Solaris_RP.mcpack
+
+      - name: Publicar instalador na versão mais recente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest build/Solaris.mcaddon \
+              --title "Solaris - versão mais recente" \
+              --notes "Pacote instalável do addon Solaris para Minecraft Bedrock."
+          else
+            gh release upload latest build/Solaris.mcaddon --clobber
+          fi
