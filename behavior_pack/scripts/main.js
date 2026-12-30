@@ -39,17 +39,16 @@ function removeCoins(player, amount) {
 
 function giveCoins(player, amount) {
   const inv = inventoryOf(player);
-  if (!inv) return amount;
+  if (!inv) return 0;
   let left = amount;
   while (left > 0) {
-    const stack = new ItemStack(COIN_ID, Math.min(64, left));
-    const overflow = inv.addItem(stack);
-    if (!overflow) return 0;
-    left = overflow.amount;
-    // Inventory full: return the remaining amount instead of deleting it.
-    return left;
+    const batch = Math.min(64, left);
+    const overflow = inv.addItem(new ItemStack(COIN_ID, batch));
+    const accepted = overflow ? batch - overflow.amount : batch;
+    left -= accepted;
+    if (overflow) break;
   }
-  return 0;
+  return amount - left;
 }
 
 function findPlayer(name) {
@@ -114,8 +113,9 @@ function runCommand(player, message) {
       return;
     }
 
-    const overflow = giveCoins(target, amount);
-    if (overflow > 0) {
+    const delivered = giveCoins(target, amount);
+    if (delivered < amount) {
+      if (delivered > 0) removeCoins(target, delivered);
       if (payer) giveCoins(payer, amount);
       player.sendMessage(`${PREFIX} §cInventário de ${target.name} sem espaço. Transferência cancelada.`);
       return;
