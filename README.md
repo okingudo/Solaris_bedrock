@@ -1,21 +1,31 @@
 # Solaris Bedrock
 
-Addon de moeda física para o servidor Valdória (Minecraft Bedrock).
+Addon de moeda física para Valdória (Minecraft Bedrock).
 
-## Estado atual
-- Item customizado: `solaris:coin`
-- Nome exibido: Solaris
-- Textura própria em pixel art
-- Um único tipo de moeda
+## Recursos
+- Moeda física única: Solaris (`solaris:coin`).
+- Saldo calculado pelas moedas no inventário.
+- Transferência entre jogadores online.
+- Emissão e remoção por administradores autorizados.
+- A moeda é um item físico; não existe saldo virtual separado.
+
+## Comandos
+- `!solaris ajuda`
+- `!solaris saldo`
+- `!solaris pagar <jogador> <quantia>`
+- `!solaris dar <jogador> <quantia>` (administrador)
+- `!solaris tirar <jogador> <quantia>` (administrador)
+
+Para autorizar um administrador, execute no jogo:
+`/tag NOME_DO_JOGADOR add solaris_admin`
 
 ## Limite de pilha
-O Minecraft Bedrock limita o componente oficial `minecraft:max_stack_size` a 64 itens por espaço. Por isso, esta primeira versão usa 64 por slot. O pedido de 1.000 por espaço fica registrado como requisito, mas não é possível configurá-lo diretamente no item sem uma solução alternativa que precisará ser testada no jogo.
+O componente oficial `minecraft:max_stack_size` do Bedrock aceita no máximo 64. A versão atual mantém esse limite por slot. Não promete 1.000 por espaço porque isso não é suportado pelo componente padrão.
 
-## Instalação
-Copie as pastas `behavior_pack` e `resource_pack` para as pastas de packs do mundo, ou compacte-as em um arquivo .mcaddon para importar.
+## Instalação e teste
+Ative o Behavior Pack e seu Resource Pack no mundo. O script usa `@minecraft/server` 2.0.0. Teste primeiro em uma cópia do mundo.
 
 ## Próximas etapas
-1. Testar o item no Bedrock 1.26.x.
-2. Implementar transferência entre jogadores.
-3. Implementar comandos administrativos para emitir e remover Solaris.
-4. Adicionar persistência e consulta de saldo, se necessário.
+- Testar no Bedrock 1.26.x.
+- Gerar pacote `.mcaddon`.
+- Validar ícone e funcionamento dos comandos.
