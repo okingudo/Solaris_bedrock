@@ -4,20 +4,20 @@
     "name": "Solaris - Behavior",
     "description": "Moeda física Solaris para Valdória.",
     "uuid": "2e51c9b0-8f1b-4f0e-9a8b-7b0d2f4c6a11",
-    "version": [1, 2, 2],
+    "version": [1, 2, 3],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "a1d7f3c2-6b84-4e19-9f50-2c8e7b1a5d33",
-      "version": [1, 2, 2]
+      "version": [1, 2, 3]
     }
   ],
   "dependencies": [
     {
       "uuid": "7c4a2e91-d5b8-4f63-a0c7-1e9b3d6f8a20",
-      "version": [1, 2, 2]
+      "version": [1, 2, 3]
     }
   ]
 }
