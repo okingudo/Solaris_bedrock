@@ -4,14 +4,14 @@
     "name": "Solaris - Resources",
     "description": "Texturas da moeda Solaris.",
     "uuid": "7c4a2e91-d5b8-4f63-a0c7-1e9b3d6f8a20",
-    "version": [1, 2, 6],
+    "version": [1, 2, 7],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "c9f2a6d1-3e75-4b08-8a41-6d0f2c9e7b55",
-      "version": [1, 2, 6]
+      "version": [1, 2, 7]
     }
   ]
 }

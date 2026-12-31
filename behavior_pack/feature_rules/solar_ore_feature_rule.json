@@ -25,14 +25,14 @@
       ]
     },
     "distribution": {
-      "iterations": 16,
+      "iterations": 32,
       "x": {
         "distribution": "uniform",
         "extent": [0, 15]
       },
       "y": {
         "distribution": "uniform",
-        "extent": [100, 255]
+        "extent": [64, 255]
       },
       "z": {
         "distribution": "uniform",

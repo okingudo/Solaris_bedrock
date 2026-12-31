@@ -5,8 +5,11 @@
       "identifier": "solaris:solar_ore_surface_feature"
     },
     "feature_to_snap": "solaris:solar_ore_feature",
-    "search_range": 32,
+    "search_range": 64,
     "surface": "floor",
+    "allow_air_placement": true,
+    "allow_non_air_placement": true,
+    "allow_underwater_placement": false,
     "allowed_surface_blocks": [
       "minecraft:grass_block",
       "minecraft:dirt",
