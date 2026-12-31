@@ -2,7 +2,7 @@ import { system, world } from "@minecraft/server";
 
 const ORE_ID = "solaris:solar_ore";
 const CHECK_INTERVAL = 100;
-const MAX_ORES_PER_CHUNK = 3;
+const MAX_ORES_PER_CHUNK = 2;
 const MIN_SKY_LIGHT = 15;
 const processedThisSession = new Set();
 const runningChunks = new Set();
@@ -88,7 +88,7 @@ function* scanChunk(dimension, cx, cz, key) {
   runningChunks.delete(key);
 }
 
-function queueChunk(dimension, cx, cz) {
+function queueChunk(dimension, cx, cz, referenceY) {
   const key = chunkKey(cx, cz);
   if (processedThisSession.has(key) || runningChunks.has(key)) return;
 
@@ -98,7 +98,7 @@ function queueChunk(dimension, cx, cz) {
       return;
     }
 
-    const center = { x: cx * 16 + 8, y: 80, z: cz * 16 + 8 };
+    const center = { x: cx * 16 + 8, y: referenceY, z: cz * 16 + 8 };
     if (!dimension.isChunkLoaded(center)) return;
 
     runningChunks.add(key);
@@ -119,7 +119,7 @@ system.runInterval(() => {
 
     for (let dx = -1; dx <= 1; dx++) {
       for (let dz = -1; dz <= 1; dz++) {
-        queueChunk(dimension, cx + dx, cz + dz);
+        queueChunk(dimension, cx + dx, cz + dz, Math.floor(player.location.y));
       }
     }
   }
