@@ -14,9 +14,10 @@ Addon de economia física para Valdória (Minecraft Bedrock).
 - Bloco natural: `solaris:solar_ore`.
 - Ao minerar, dropa 1 Minério do Sol bruto.
 - O Minério do Sol bruto pode ser fundido em forno ou alto-forno para obter 1 Pepita do Sol.
-- O minério tenta gerar raramente no Overworld a partir de Y=131, em pequenos veios, acompanhado por tentativas de minério de ouro.
-- A geração usa feature rules do Bedrock; em mundos já existentes, só chunks novos gerados depois de ativar o addon podem receber o minério.
-- Ative o experimento **Criação de biomas personalizados / Custom Biomes** nas configurações do mundo para permitir features e feature rules.
+- Geração na superfície do Overworld: o recurso procura a superfície do terreno e encaixa o minério no bloco superficial permitido, deixando-o exposto ao céu.
+- O minério aparece em pequenos grupos, em superfícies de grama, terra, pedra, granito, diorito, andesito, areia e cascalho.
+- A geração natural ocorre durante a criação de chunks. Em mundos já existentes, chunks que já foram gerados não recebem minério retroativamente; é necessário gerar terreno novo ou usar um sistema separado de atualização de chunks.
+- A geração usa feature rules e o recurso `minecraft:snap_to_surface_feature` (formato 1.26.50).
 
 ## Observações
 - Somente o rei deve fabricar Solaris segundo as regras de Valdória; o addon disponibiliza a receita no jogo, mas não consegue impor sozinho a autorização por jogador.
@@ -24,4 +25,4 @@ Addon de economia física para Valdória (Minecraft Bedrock).
 - O Bedrock limita pilhas de itens a 64 por slot.
 
 ## Instalação
-Ative o Behavior Pack e o Resource Pack no mundo. Para testar geração natural, crie um mundo de teste ou explore chunks ainda não gerados em um mundo existente.
+Ative o Behavior Pack e o Resource Pack no mundo. Para testar a geração natural, crie um mundo de teste ou explore chunks ainda não gerados em um mundo existente.

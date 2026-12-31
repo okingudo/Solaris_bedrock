@@ -9,10 +9,15 @@
       {
         "places_block": "solaris:solar_ore",
         "may_replace": [
+          "minecraft:grass_block",
+          "minecraft:dirt",
           "minecraft:stone",
           "minecraft:granite",
           "minecraft:diorite",
-          "minecraft:andesite"
+          "minecraft:andesite",
+          "minecraft:sand",
+          "minecraft:red_sand",
+          "minecraft:gravel"
         ]
       }
     ]

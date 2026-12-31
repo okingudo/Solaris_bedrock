@@ -3,10 +3,10 @@
   "minecraft:feature_rules": {
     "description": {
       "identifier": "solaris:solar_ore_feature_rule",
-      "places_feature": "solaris:solar_ore_feature"
+      "places_feature": "solaris:solar_ore_surface_feature"
     },
     "conditions": {
-      "placement_pass": "underground_pass",
+      "placement_pass": "surface_pass",
       "minecraft:biome_filter": [
         {
           "any_of": [
@@ -32,7 +32,7 @@
       },
       "y": {
         "distribution": "uniform",
-        "extent": [100, 200]
+        "extent": [100, 255]
       },
       "z": {
         "distribution": "uniform",
