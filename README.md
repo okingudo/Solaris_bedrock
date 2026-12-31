@@ -2,7 +2,7 @@
 
 Addon de economia física para Valdória (Minecraft Bedrock).
 
-Versão atual do addon: **1.2.5**.
+Versão atual do addon: **1.2.6**.
 
 ## Moeda
 - Solaris: item físico `solaris:coin`.
@@ -17,7 +17,7 @@ Versão atual do addon: **1.2.5**.
 - Ao minerar, dropa 1 Minério do Sol bruto.
 - O Minério do Sol bruto pode ser fundido em forno ou alto-forno para obter 1 Pepita do Sol.
 - Geração na superfície do Overworld: o recurso procura a superfície do terreno e encaixa o minério no bloco superficial permitido, deixando-o exposto ao céu.
-- O minério aparece em pequenos grupos, em superfícies de grama, terra, pedra, granito, diorito, andesito, areia e cascalho.
+- Pode aparecer em superfícies de grama, terra, pedra, granito, diorito, andesito, areia, cascalho e neve (camada de neve, bloco de neve e neve fofa).
 - A geração natural ocorre durante a criação de chunks. Em mundos já existentes, chunks que já foram gerados não recebem minério retroativamente; é necessário gerar terreno novo ou usar um sistema separado de atualização de chunks.
 - A geração usa feature rules e o recurso `minecraft:snap_to_surface_feature` (formato 1.26.50).
 

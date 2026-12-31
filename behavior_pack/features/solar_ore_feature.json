@@ -17,7 +17,10 @@
           "minecraft:andesite",
           "minecraft:sand",
           "minecraft:red_sand",
-          "minecraft:gravel"
+          "minecraft:gravel",
+          "minecraft:snow_layer",
+          "minecraft:snow",
+          "minecraft:powder_snow"
         ]
       }
     ]
