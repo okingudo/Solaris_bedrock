@@ -1,0 +1,38 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "solaris:solar_block",
+      "menu_category": { "category": "construction" }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "base_time_to_destroy": 10,
+        "item_specific_speeds": [
+          {
+            "destroy_speed": 3,
+            "item": {
+              "tags": "q.all_tags('minecraft:is_tool', 'minecraft:is_pickaxe') && q.any_tag('minecraft:iron_tier', 'minecraft:diamond_tier', 'minecraft:netherite_tier')"
+            }
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 3 },
+      "minecraft:tags": [
+        "minecraft:is_pickaxe_item_destructible",
+        "minecraft:iron_tier_destructible"
+      ],
+      "minecraft:geometry": { "identifier": "minecraft:geometry.full_block" },
+      "minecraft:material_instances": {
+        "*": { "texture": "solar_block", "render_method": "opaque" }
+      },
+      "minecraft:loot": "loot_tables/blocks/solar_block.json",
+      "minecraft:item_visual": {
+        "geometry": { "identifier": "minecraft:geometry.full_block" },
+        "material_instances": {
+          "*": { "texture": "solar_block", "render_method": "opaque" }
+        }
+      }
+    }
+  }
+}

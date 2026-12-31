@@ -1,0 +1,12 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "solaris:solar_block" },
+    "tags": [ "crafting_table" ],
+    "pattern": [ "###", "###", "###" ],
+    "key": {
+      "#": { "item": "solaris:solar_nugget" }
+    },
+    "result": { "item": "solaris:solar_block", "count": 1 }
+  }
+}

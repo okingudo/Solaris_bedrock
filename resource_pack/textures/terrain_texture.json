@@ -4,8 +4,7 @@
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
-    "solar_ore_block": {
-      "textures": "textures/blocks/solar_ore_block"
-    }
+    "solar_ore_block": { "textures": "textures/blocks/solar_ore_block" },
+    "solar_block": { "textures": "textures/blocks/solar_block" }
   }
 }
