@@ -5,7 +5,7 @@
     "tags": [ "crafting_table" ],
     "pattern": [ "###", "###", "###" ],
     "key": {
-      "#": { "item": "solaris:solar_nugget" }
+      "#": { "item": "solaris:solar_raw" }
     },
     "result": { "item": "solaris:solar_block", "count": 1 }
   }
