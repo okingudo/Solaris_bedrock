@@ -3,11 +3,15 @@
   "minecraft:item": {
     "description": {
       "identifier": "solaris:solar_raw",
-      "menu_category": { "category": "items" }
+      "menu_category": {
+        "category": "items"
+      }
     },
     "components": {
       "minecraft:icon": "solar_raw",
-      "minecraft:display_name": { "value": "Minério do Sol" },
+      "minecraft:display_name": {
+        "value": "Barra do Sol"
+      },
       "minecraft:max_stack_size": 64
     }
   }
