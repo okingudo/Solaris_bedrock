@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:destructible_by_mining": {
-        "seconds": 3
+        "base_time_to_destroy": 60
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 3
