@@ -1,15 +1,18 @@
 {
   "format_version": "1.12",
-  "minecraft:recipe_furnace": {
+  "minecraft:recipe_shapeless": {
     "description": {
-      "identifier": "solaris:solar_nugget_smelting"
+      "identifier": "solaris:solar_nuggets_from_raw"
     },
     "tags": [
-      "furnace",
-      "blast_furnace"
+      "crafting_table"
     ],
-    "input": "solaris:solar_raw",
-    "output": {
+    "ingredients": [
+      {
+        "item": "solaris:solar_raw"
+      }
+    ],
+    "result": {
       "item": "solaris:solar_nugget",
       "count": 9
     }
