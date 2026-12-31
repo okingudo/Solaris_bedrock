@@ -1,17 +1,38 @@
 {
-  "format_version": "1.21.0",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "solaris:solar_ore",
-      "menu_category": { "category": "nature" }
+      "menu_category": {
+        "category": "nature",
+        "is_hidden_in_commands": false
+      }
     },
     "components": {
       "minecraft:display_name": "Minério do Sol",
-      "minecraft:destructible_by_mining": { "seconds": 3.0 },
-      "minecraft:destructible_by_explosion": { "explosion_resistance": 3.0 },
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:destructible_by_mining": {
+        "seconds": 3.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
       "minecraft:material_instances": {
-        "*": { "texture": "solar_ore_block", "render_method": "opaque" }
+        "*": {
+          "texture": "solar_ore_block",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:item_visual": {
+        "geometry": "minecraft:geometry.full_block",
+        "material_instances": {
+          "*": {
+            "texture": "solar_ore_block",
+            "render_method": "opaque"
+          }
+        }
       },
       "minecraft:loot": "loot_tables/blocks/solar_ore.json"
     }
