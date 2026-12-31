@@ -2,6 +2,8 @@
 
 Addon de economia física para Valdória (Minecraft Bedrock).
 
+Versão atual do addon: **1.2.5**.
+
 ## Moeda
 - Solaris: item físico `solaris:coin`.
 - Receita na bancada: 3 Pepitas do Sol + 1 Pepita de ouro, na disposição:
