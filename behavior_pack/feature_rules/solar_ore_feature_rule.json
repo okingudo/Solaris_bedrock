@@ -16,7 +16,7 @@
       ]
     },
     "distribution": {
-      "iterations": 1,
+      "iterations": 8,
       "x": {
         "distribution": "uniform",
         "extent": [
@@ -28,7 +28,7 @@
         "distribution": "uniform",
         "extent": [
           131,
-          319
+          255
         ]
       },
       "z": {
