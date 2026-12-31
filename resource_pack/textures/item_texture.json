@@ -2,8 +2,8 @@
   "resource_pack_name": "Solaris - Resources",
   "texture_name": "atlas.items",
   "texture_data": {
-    "solaris_coin": {
-      "textures": "textures/items/solaris_coin"
-    }
+    "solaris_coin": { "textures": "textures/items/solaris_coin" },
+    "solar_raw": { "textures": "textures/items/solar_raw" },
+    "solar_nugget": { "textures": "textures/items/solar_nugget" }
   }
 }

@@ -1,31 +1,27 @@
 # Solaris Bedrock
 
-Addon de moeda física para Valdória (Minecraft Bedrock).
+Addon de economia física para Valdória (Minecraft Bedrock).
 
-## Recursos
-- Moeda física única: Solaris (`solaris:coin`).
-- Saldo calculado pelas moedas no inventário.
-- Transferência entre jogadores online.
-- Emissão e remoção por administradores autorizados.
-- A moeda é um item físico; não existe saldo virtual separado.
+## Moeda
+- Solaris: item físico `solaris:coin`.
+- Receita na bancada: 3 Pepitas do Sol + 1 Pepita de ouro, na disposição:
+  `XX`
+  `XY`
+  (X = Pepita do Sol; Y = Pepita de ouro).
+- Limite de pilha da moeda: 64.
 
-## Comandos
-- `!solaris ajuda`
-- `!solaris saldo`
-- `!solaris pagar <jogador> <quantia>`
-- `!solaris dar <jogador> <quantia>` (administrador)
-- `!solaris tirar <jogador> <quantia>` (administrador)
+## Minério do Sol
+- Bloco natural: `solaris:solar_ore`.
+- Ao minerar, dropa 1 Minério do Sol bruto.
+- O Minério do Sol bruto pode ser fundido em forno ou alto-forno para obter 1 Pepita do Sol.
+- O minério tenta gerar raramente no Overworld a partir de Y=131, em pequenos veios, acompanhado por tentativas de minério de ouro.
+- A geração usa feature rules do Bedrock; em mundos já existentes, só chunks novos gerados depois de ativar o addon podem receber o minério.
+- Ative o experimento **Criação de biomas personalizados / Custom Biomes** nas configurações do mundo para permitir features e feature rules.
 
-Para autorizar um administrador, execute no jogo:
-`/tag NOME_DO_JOGADOR add solaris_admin`
+## Observações
+- Somente o rei deve fabricar Solaris segundo as regras de Valdória; o addon disponibiliza a receita no jogo, mas não consegue impor sozinho a autorização por jogador.
+- O addon não possui banco virtual nem transferências remotas. A Solaris continua sendo um item físico.
+- O Bedrock limita pilhas de itens a 64 por slot.
 
-## Limite de pilha
-O componente oficial `minecraft:max_stack_size` do Bedrock aceita no máximo 64. A versão atual mantém esse limite por slot. Não promete 1.000 por espaço porque isso não é suportado pelo componente padrão.
-
-## Instalação e teste
-Ative o Behavior Pack e seu Resource Pack no mundo. O script usa `@minecraft/server` 2.0.0. Teste primeiro em uma cópia do mundo.
-
-## Próximas etapas
-- Testar no Bedrock 1.26.x.
-- Gerar pacote `.mcaddon`.
-- Validar ícone e funcionamento dos comandos.
+## Instalação
+Ative o Behavior Pack e o Resource Pack no mundo. Para testar geração natural, crie um mundo de teste ou explore chunks ainda não gerados em um mundo existente.

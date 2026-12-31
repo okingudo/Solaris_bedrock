@@ -1,1 +1,4 @@
 item.solaris:coin.name=Solaris
+item.solaris:solar_raw.name=Minério do Sol
+item.solaris:solar_nugget.name=Pepita do Sol
+tile.solaris:solar_ore.name=Minério do Sol
