@@ -8,12 +8,11 @@
       }
     },
     "components": {
-      "minecraft:display_name": "Minério do Sol",
       "minecraft:destructible_by_mining": {
-        "seconds": 3.0
+        "seconds": 3
       },
       "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 3.0
+        "explosion_resistance": 3
       },
       "minecraft:geometry": {
         "identifier": "minecraft:geometry.full_block"
@@ -24,7 +23,18 @@
           "render_method": "opaque"
         }
       },
-      "minecraft:loot": "loot_tables/blocks/solar_ore.json"
+      "minecraft:loot": "loot_tables/blocks/solar_ore.json",
+      "minecraft:item_visual": {
+        "geometry": {
+          "identifier": "minecraft:geometry.full_block"
+        },
+        "material_instances": {
+          "*": {
+            "texture": "solar_ore_block",
+            "render_method": "opaque"
+          }
+        }
+      }
     }
   }
 }
