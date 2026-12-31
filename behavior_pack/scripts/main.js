@@ -79,7 +79,8 @@ function processChunk(dimension, chunkX, chunkZ) {
   }
 
   // Each chunk receives a random amount: zero, one, or two ores.
-  const desiredOres = Math.floor(Math.random() * 3);
+  const roll = Math.random();
+  const desiredOres = roll < 0.25 ? 0 : roll < 0.75 ? 1 : 2;
 
   if (desiredOres === 0) {
     world.setDynamicProperty(propertyKey, true);
