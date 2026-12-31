@@ -9,6 +9,9 @@
       "blast_furnace"
     ],
     "input": "solaris:solar_raw",
-    "output": "solaris:solar_nugget"
+    "output": {
+      "item": "solaris:solar_nugget",
+      "count": 9
+    }
   }
 }
