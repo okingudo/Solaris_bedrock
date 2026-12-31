@@ -1,8 +1,13 @@
 {
-  "format_version": "1.20.10",
+  "format_version": "1.12",
   "minecraft:recipe_furnace": {
-    "description": { "identifier": "solaris:solar_nugget_smelting" },
-    "tags": ["furnace", "blast_furnace"],
+    "description": {
+      "identifier": "solaris:solar_nugget_smelting"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
     "input": "solaris:solar_raw",
     "output": "solaris:solar_nugget"
   }

@@ -1,13 +1,27 @@
 {
-  "format_version": "1.20.10",
+  "format_version": "1.12",
   "minecraft:recipe_shaped": {
-    "description": { "identifier": "solaris:solaris_coin" },
-    "tags": ["crafting_table"],
-    "pattern": ["XX", "XY"],
-    "key": {
-      "X": { "item": "solaris:solar_nugget" },
-      "Y": { "item": "minecraft:gold_nugget" }
+    "description": {
+      "identifier": "solaris:solaris_coin"
     },
-    "result": { "item": "solaris:coin", "count": 1 }
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "XX",
+      "XY"
+    ],
+    "key": {
+      "X": {
+        "item": "solaris:solar_nugget"
+      },
+      "Y": {
+        "item": "minecraft:gold_nugget"
+      }
+    },
+    "result": {
+      "item": "solaris:coin",
+      "count": 1
+    }
   }
 }
