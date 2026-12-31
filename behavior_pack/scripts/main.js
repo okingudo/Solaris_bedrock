@@ -1,15 +1,15 @@
 import { world, system } from "@minecraft/server";
 
 const MIN_ORE_Y = 90;
-const MIN_SURFACE_Y = MIN_ORE_Y - 1;
 const CHUNK_RADIUS = 1;
 const CHECK_INTERVAL_TICKS = 200;
 
 const ALLOWED_SURFACES = new Set([
   "minecraft:stone",
-  "minecraft:snow",
-  "minecraft:snow_layer"
+  "minecraft:snow"
 ]);
+
+const SNOW_LAYER = "minecraft:snow_layer";
 
 function chunkPropertyKey(chunkX, chunkZ) {
   return `solaris:solar_ore_v1_${chunkX}_${chunkZ}`;
@@ -33,6 +33,32 @@ function shuffledColumns(chunkX, chunkZ) {
   }
 
   return columns;
+}
+
+function findExposedSurface(dimension, x, z) {
+  // Omit minHeight so the API searches from the dimension's actual top.
+  // Passing 89 here caused the search to miss terrain above that starting point.
+  const topBlock = dimension.getTopmostBlock({ x, z });
+
+  if (!topBlock) {
+    return undefined;
+  }
+
+  // Snow layers are thin cover blocks. Walk upward through every layer so
+  // the ore is placed above the accumulated snow, not inside it.
+  let surfaceY = topBlock.location.y;
+  let surface = topBlock;
+
+  while (surface && surface.typeId === SNOW_LAYER) {
+    surfaceY++;
+    surface = dimension.getBlock({ x, y: surfaceY, z });
+  }
+
+  if (!surface || !ALLOWED_SURFACES.has(surface.typeId)) {
+    return undefined;
+  }
+
+  return { y: surfaceY, surface };
 }
 
 function processChunk(dimension, chunkX, chunkZ) {
@@ -69,34 +95,31 @@ function processChunk(dimension, chunkX, chunkZ) {
     }
 
     try {
-      const surface = dimension.getTopmostBlock(
-        { x: column.x, z: column.z },
-        MIN_SURFACE_Y
+      const found = findExposedSurface(
+        dimension,
+        column.x,
+        column.z
       );
 
-      if (!surface || !ALLOWED_SURFACES.has(surface.typeId)) {
+      if (!found) {
         continue;
       }
 
       const oreLocation = {
         x: column.x,
-        y: surface.location.y + 1,
+        y: found.y + 1,
         z: column.z
       };
 
+      // Y=90 is included; every higher altitude is valid too.
       if (oreLocation.y < MIN_ORE_Y) {
         continue;
       }
 
       const targetBlock = dimension.getBlock(oreLocation);
 
-      // Only place into open air, never replace terrain or player blocks.
+      // Place only in air directly above the exposed stone/snow surface.
       if (!targetBlock || !targetBlock.isAir) {
-        continue;
-      }
-
-      // Full sky light ensures the ore remains visibly exposed.
-      if (dimension.getSkyLightLevel(oreLocation) < 15) {
         continue;
       }
 
