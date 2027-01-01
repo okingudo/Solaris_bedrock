@@ -44,21 +44,27 @@ function findExposedSurface(dimension, x, z) {
     return undefined;
   }
 
-  // Snow layers are thin cover blocks. Walk upward through every layer so
-  // the ore is placed above the accumulated snow, not inside it.
-  let surfaceY = topBlock.location.y;
-  let surface = topBlock;
+  // If a snow layer covers stone or a snow block, replace the layer itself.
+  if (topBlock.typeId === SNOW_LAYER) {
+    const support = dimension.getBlock({
+      x,
+      y: topBlock.location.y - 1,
+      z
+    });
 
-  while (surface && surface.typeId === SNOW_LAYER) {
-    surfaceY++;
-    surface = dimension.getBlock({ x, y: surfaceY, z });
+    if (!support || !ALLOWED_SURFACES.has(support.typeId)) {
+      return undefined;
+    }
+
+    return { y: topBlock.location.y, surface: support, replaceSnowLayer: true };
   }
 
-  if (!surface || !ALLOWED_SURFACES.has(surface.typeId)) {
+  // Without a snow layer, place the ore in the air directly above the surface.
+  if (!ALLOWED_SURFACES.has(topBlock.typeId)) {
     return undefined;
   }
 
-  return { y: surfaceY, surface };
+  return { y: topBlock.location.y + 1, surface: topBlock, replaceSnowLayer: false };
 }
 
 function processChunk(dimension, chunkX, chunkZ) {
@@ -108,7 +114,7 @@ function processChunk(dimension, chunkX, chunkZ) {
 
       const oreLocation = {
         x: column.x,
-        y: found.y + 1,
+        y: found.y,
         z: column.z
       };
 
@@ -119,8 +125,8 @@ function processChunk(dimension, chunkX, chunkZ) {
 
       const targetBlock = dimension.getBlock(oreLocation);
 
-      // Place only in air directly above the exposed stone/snow surface.
-      if (!targetBlock || !targetBlock.isAir) {
+      // Replace a snow layer covering valid ground, otherwise use air above it.
+      if (!targetBlock || (!targetBlock.isAir && !(found.replaceSnowLayer && targetBlock.typeId === SNOW_LAYER))) {
         continue;
       }
 
